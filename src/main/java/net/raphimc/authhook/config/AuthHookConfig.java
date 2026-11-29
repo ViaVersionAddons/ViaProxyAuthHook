@@ -17,6 +17,10 @@
  */
 package net.raphimc.authhook.config;
 
+import java.io.File;
+import java.net.SocketAddress;
+import java.util.UUID;
+
 import net.lenni0451.optconfig.ConfigLoader;
 import net.lenni0451.optconfig.annotations.Description;
 import net.lenni0451.optconfig.annotations.NotReloadable;
@@ -25,11 +29,8 @@ import net.lenni0451.optconfig.annotations.Option;
 import net.lenni0451.optconfig.annotations.TypeSerializer;
 import net.lenni0451.optconfig.provider.ConfigProvider;
 import net.raphimc.viaproxy.util.AddressUtil;
+import net.raphimc.viaproxy.util.config.SocketAddressTypeSerializer;
 import net.raphimc.viaproxy.util.logging.Logger;
-
-import java.io.File;
-import java.net.SocketAddress;
-import java.util.UUID;
 
 @OptConfig
 @SuppressWarnings("checkstyle:VisibilityModifier")
