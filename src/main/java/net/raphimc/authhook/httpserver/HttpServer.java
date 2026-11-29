@@ -53,7 +53,7 @@ public class HttpServer {
     }
 
     public void addPendingConnection(final String serverIdHash, final ProxyConnection connection) {
-        this.pendingConnections.put(serverIdHash + "_" + connection.getGameProfile().getName(), connection);
+        this.pendingConnections.put(serverIdHash + "_" + connection.getGameProfile().name(), connection);
     }
 
     public void stop() {

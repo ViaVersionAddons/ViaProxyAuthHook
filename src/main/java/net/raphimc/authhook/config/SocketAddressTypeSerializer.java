@@ -17,25 +17,26 @@
  */
 package net.raphimc.authhook.config;
 
+import net.lenni0451.optconfig.exceptions.InvalidSerializedObjectException;
 import net.lenni0451.optconfig.serializer.ConfigTypeSerializer;
+import net.lenni0451.optconfig.serializer.info.DeserializerInfo;
+import net.lenni0451.optconfig.serializer.info.SerializerInfo;
 import net.raphimc.viaproxy.util.AddressUtil;
 
 import java.net.SocketAddress;
 
-public class SocketAddressTypeSerializer extends ConfigTypeSerializer<AuthHookConfig, SocketAddress> {
+public class SocketAddressTypeSerializer implements ConfigTypeSerializer<SocketAddress> {
 
-    public SocketAddressTypeSerializer(final AuthHookConfig config) {
-        super(config);
+    @Override
+    public SocketAddress deserialize(final DeserializerInfo<SocketAddress> info) {
+        if(!(info.value() instanceof String value))
+            throw new InvalidSerializedObjectException(String.class, info.value().getClass());
+        return AddressUtil.parse(value, null);
     }
 
     @Override
-    public SocketAddress deserialize(final Class<SocketAddress> typeClass, final Object serializedObject) {
-        return AddressUtil.parse((String) serializedObject, null);
-    }
-
-    @Override
-    public Object serialize(final SocketAddress object) {
-        return AddressUtil.toString(object);
+    public Object serialize(final SerializerInfo<SocketAddress> info) {
+        return AddressUtil.toString(info.value());
     }
 
 }

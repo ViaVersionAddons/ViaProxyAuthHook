@@ -56,11 +56,11 @@ public class SessionServiceHandler implements RedirectedHostHandler {
                 if (proxyConnection != null) {
                     final GameProfile gameProfile = proxyConnection.getGameProfile();
                     final JsonObject responseObj = new JsonObject();
-                    responseObj.addProperty("name", gameProfile.getName());
-                    responseObj.addProperty("id", gameProfile.getId().toString().replace("-", ""));
-                    if (!gameProfile.getProperties().isEmpty()) {
+                    responseObj.addProperty("name", gameProfile.name());
+                    responseObj.addProperty("id", gameProfile.id().toString().replace("-", ""));
+                    if (!gameProfile.properties().isEmpty()) {
                         final JsonArray propertiesArray = new JsonArray();
-                        gameProfile.getProperties().forEach((key, value) -> {
+                        gameProfile.properties().forEach((key, value) -> {
                             final JsonObject propertyObj = new JsonObject();
                             propertyObj.addProperty("name", key);
                             propertyObj.addProperty("value", value.value());
