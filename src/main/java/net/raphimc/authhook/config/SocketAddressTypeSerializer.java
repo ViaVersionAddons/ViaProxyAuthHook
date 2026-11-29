@@ -29,8 +29,9 @@ public class SocketAddressTypeSerializer implements ConfigTypeSerializer<SocketA
 
     @Override
     public SocketAddress deserialize(final DeserializerInfo<SocketAddress> info) {
-        if(!(info.value() instanceof String value))
+        if (!(info.value() instanceof String value)) {
             throw new InvalidSerializedObjectException(String.class, info.value().getClass());
+        }
         return AddressUtil.parse(value, null);
     }
 
