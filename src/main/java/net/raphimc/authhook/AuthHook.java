@@ -54,11 +54,11 @@ public class AuthHook extends ViaProxyPlugin {
 
     @EventHandler
     private void onViaProxyLoaded(final ViaProxyLoadedEvent event) {
-        if (!ViaProxy.getConfig().isProxyOnlineMode()) {
+        if (!ViaProxy.getConfig().getFrontend().isOnlineMode()) {
             Logger.LOGGER.warn("Proxy online mode is disabled, please enable it to use the AuthHook plugin!");
             Logger.LOGGER.warn("Without online mode the AuthHook plugin would be effectively useless and allow anyone to connect to your server without authentication.");
             Logger.LOGGER.info("Force enabling online mode");
-            ViaProxy.getConfig().setProxyOnlineMode(true);
+            ViaProxy.getConfig().getFrontend().setOnlineMode(true);
         }
 
         final Map<String, Properties> locales = RStream.of(I18n.class).fields().by("LOCALES").get();
@@ -67,7 +67,7 @@ public class AuthHook extends ViaProxyPlugin {
 
     @EventHandler
     private void onJoinServerRequest(final JoinServerRequestEvent event) {
-        if (ViaProxy.getConfig().getAuthMethod() == AUTH_HOOK) {
+        if (ViaProxy.getConfig().getBackend().getAuthMethod() == AUTH_HOOK) {
             this.httpServer.addPendingConnection(event.getServerIdHash(), event.getProxyConnection());
             event.setCancelled(true);
         }
