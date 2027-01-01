@@ -1,6 +1,8 @@
 /*
  * This file is part of ViaProxyAuthHook - https://github.com/ViaVersionAddons/ViaProxyAuthHook
- * Copyright (C) 2024-2026 RK_01/RaphiMC and contributors
+ * Copyright (C) 2024-2027 RK_01/RaphiMC and contributors
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,13 +15,9 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package net.raphimc.authhook.config;
-
-import java.io.File;
-import java.net.SocketAddress;
-import java.util.UUID;
 
 import net.lenni0451.optconfig.ConfigLoader;
 import net.lenni0451.optconfig.annotations.Description;
@@ -31,6 +29,10 @@ import net.lenni0451.optconfig.provider.ConfigProvider;
 import net.raphimc.viaproxy.util.AddressUtil;
 import net.raphimc.viaproxy.util.config.SocketAddressTypeSerializer;
 import net.raphimc.viaproxy.util.logging.Logger;
+
+import java.io.File;
+import java.net.SocketAddress;
+import java.util.UUID;
 
 @OptConfig
 @SuppressWarnings("checkstyle:VisibilityModifier")
